@@ -38,3 +38,35 @@ The AI landscape moves faster than anyone can track across dozens of browser tab
    ```bash
    git clone [https://github.com/zaidoutlook1/global-ai-radar.git](https://github.com/zaidoutlook1/global-ai-radar.git)
    cd global-ai-radar
+---
+
+## 🔑 Environment Variables & API Keys
+
+For security, `.env` is excluded from this repository via `.gitignore`. To run the dashboard locally or deploy your own instance, you must supply your own API key(s).
+
+| Variable | Required | Description | Example |
+| :--- | :---: | :--- | :--- |
+| `API_KEY` | Yes | Primary AI / news aggregation API key used to fetch and summarize breakthroughs | `your_api_key_here` |
+| `PORT` | No | Local server port (Render injects this automatically in production) | `3000` |
+
+> [!IMPORTANT]
+> Never commit your real `.env` file or hardcode API keys into public source files.
+
+---
+
+## ☁️ Deploying on Render
+
+This project is configured for one-click Web Service hosting on [Render](https://render.com):
+
+1. **Fork or push** this repository to your GitHub account.
+2. In your **Render Dashboard**, click **New +** → **Web Service** and connect your `global-ai-radar` repository.
+3. Configure the service settings:
+   - **Environment:** `Node`
+   - **Build Command:** `npm install`
+   - **Start Command:** `npm start`
+4. Open the **Environment** tab in Render, click **Add Environment Variable**, and add your `API_KEY` (do **not** upload your `.env` file to GitHub).
+5. Click **Create Web Service** to build and launch your live dashboard.
+
+> [!NOTE]
+> On Render's free tier, web services spin down after 15 minutes of inactivity and take ~30–60 seconds to wake up on the next request.
+
